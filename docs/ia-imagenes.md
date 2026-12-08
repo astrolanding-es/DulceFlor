@@ -76,10 +76,9 @@ por orden de eficacia:
 3. **La instrucción fija** pide explícitamente tarta artesanal, como mucho dos
    pisos bajos, y prohíbe las esculturas de azúcar y los acabados industriales.
 
-Además, **la IA no escribe texto sobre la tarta**: se le pide una placa de
-chocolate blanco en blanco. Los modelos escriben mal y corregirlo gastaría la
-segunda generación — pero sobre todo, así la dedicatoria (que suele llevar el
-nombre y la edad de un niño) **nunca sale hacia el proveedor**.
+Además, **el único texto que escribe la IA es la dedicatoria del pedido** (ver
+abajo, 15/10/2026). Ningún otro: ni el que se pida en el tema o en los cambios,
+ni el de los toppers que salen en las fotos de referencia.
 
 ---
 
@@ -101,7 +100,7 @@ Ahora el prompt lleva:
 
 | Qué | De dónde sale | Por qué |
 | --- | --- | --- |
-| Altura en cm | el disco elegido (1→8, 2→13, 3→20) | «disco» es una capa de bizcocho, no un piso; el modelo entiende «8 cm» |
+| Altura en cm y en proporción | el disco elegido (1→8, 2→13, 3→20) | «disco» es una capa de bizcocho, no un piso; los cm solos no bastaron (ver 15/10) |
 | Tamaño en personas | el tramo elegido | da el diámetro |
 | Toppings | los marcados | van por encima y se ven |
 | Toppers de 6 figuras | el extra | figuritas de pie sobre la tarta |
@@ -114,6 +113,51 @@ es necesario porque como es interno no se ve».
 `/api/generar-imagen` en producción. Por eso las alturas, los tramos y los
 toppings están copiados a mano en una tabla local, y hay un test que falla si
 se desincroniza del catálogo.
+
+---
+
+## La altura, en proporción; y la dedicatoria, escrita (15/10/2026)
+
+Dulce Flor volvió a probarlo y encontró dos cosas:
+
+1. **«Pongo un disco y sigue siendo una torta alta»**, y la clienta va a
+   pensar que le llega eso. Reproducido contra la API: con «unos 8 cm de
+   alto», la tarta de un disco salía con una altura del **80 % de su
+   anchura**. El modelo no tiene nada con qué medir, así que los centímetros
+   no le dicen nada y dibuja la tarta de siempre (encima, las fotos de
+   referencia son tartas altas). Ahora cada altura va también como
+   proporción: 1 disco → «baja y chata, como mínimo el doble de ancha que de
+   alta»; 2 → «claramente más ancha que alta»; 3 → «casi tan alta como
+   ancha». Y la instrucción fija dice que la proporción es lo que más se nota
+   y que la altura de las referencias no se copia.
+2. **«Pongo "Feliz cumpleaños Sandro" en la dedicatoria y no lo pone».** Era
+   a propósito: se pedía una placa en blanco, porque los modelos escribían
+   mal y así el nombre no salía hacia Google. Ella quiere ver su tarta con su
+   dedicatoria, y el modelo de ahora la escribe bien. Ahora el texto del extra
+   «Dedicatoria o mensaje especial» viaja al prompt y sale escrito a mano con
+   chocolate en la parte de arriba, que es como lo hace la tienda (hay una
+   foto suya así en `tarta-clasica-merengue-dedicatoria.webp`).
+
+Lo que salió probándolo y quedó corregido:
+
+- **Entre comillas « », el modelo escribía también las comillas** en
+  chocolate. La dedicatoria va sin comillas y al final del prompt, para que
+  sea lo último que lee. Las comillas que traiga la clienta se le quitan (el
+  ejemplo del campo lleva comillas y hay quien las copia).
+- En el fondant la escribía **en el lateral**: ahora se pide «en la parte de
+  arriba».
+- El filtro de palabras vetadas buscaba en cualquier parte de la frase, así
+  que **«arma» vetaba a cualquier Armando**. Ahora busca a principio de
+  palabra, y «arma» y «nazi» solo cuentan enteras.
+
+Solo cuenta la dedicatoria del extra, que es la que se cobra y la que lee el
+obrador. Si el tema pide un nombre, no se escribe: si no, la imagen enseñaría
+un texto que el pedido no lleva. El aviso bajo el tema lo explica.
+
+**Privacidad**: la dedicatoria (a menudo, nombre y edad de un niño) sale ahora
+hacia Google cuando la clienta usa el generador con la dedicatoria marcada.
+Clave de pago, sin entrenamiento, y la política de privacidad lo dice desde el
+15/10/2026, junto con la forma de evitarlo (generar la idea antes de marcarla).
 
 ---
 
@@ -157,6 +201,13 @@ devueltos si la generación falla:
 La tercera es la que importa: pase lo que pase —un bot, un fallo nuestro, un
 enlace compartido en un foro— el gasto del día está acotado. A 3 céntimos la
 imagen, 40 son 1,20 €.
+
+Si la generación falla (Google bloquea un personaje, se cae, no hay fotos de
+estilo), se devuelven el cupo de la sesión **y el del cliente**: no se le cuenta
+lo que no se le dio. Hasta el 15/10/2026 solo se devolvía el de la sesión, y
+cada intento bloqueado («el dibujo de Cars») restaba uno de los 6 diarios. El
+de la tienda **no** se devuelve: cuenta intentos, no imágenes, y por eso sigue
+acotando las llamadas al proveedor aunque alguien encadene peticiones que fallan.
 
 Contar en el navegador no serviría (se borra) y en el pedido tampoco, porque el
 pedido todavía no existe cuando esto se usa.

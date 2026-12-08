@@ -200,7 +200,15 @@ describe("los topes de gasto", () => {
     const res = await handler.fetch(peticion({ ...VALIDA, finish: "fondant" }));
     expect(res.status).toBe(502);
     // Lo importante: al cliente no se le come una generación que no ha tenido.
-    expect(nombresRpc()).toContain("ai_quota_refund");
+    // Ni la de la sesión ni la del cliente: probando un personaje que Google
+    // bloquea, cada intento le restaba uno de los 6 diarios sin darle nada.
+    const devueltas = rpcs
+      .filter((r) => r.nombre === "ai_quota_refund")
+      .map((r) => String(r.args.p_key));
+    expect(devueltas.some((k) => k.startsWith("sesion:"))).toBe(true);
+    expect(devueltas.some((k) => k.startsWith("ip:"))).toBe(true);
+    // El de la tienda no: es el tope de gasto duro y cuenta intentos.
+    expect(devueltas.some((k) => k.startsWith("tienda:"))).toBe(false);
   });
 
   it("el límite diario se puede bajar por variable de entorno", async () => {
