@@ -790,6 +790,8 @@ function CakeConfigurator({
           discId={splitCakeSizeId(sizeId)?.discId}
           toppingIds={toppingIds}
           figurineToppers={extraIds.includes("toppers-6-figuras")}
+          dedication={dedicationSelected ? dedicationText.trim() || undefined : undefined}
+          dedicationAvailable={product.extras.some((extra) => extra.id === "dedicatoria")}
           onAccept={async ({ image, summary }) => {
             // Pasa por el mismo aro que una foto subida: llega a 1024 px sin
             // comprimir y guardarla tal cual llenaría el almacenamiento del

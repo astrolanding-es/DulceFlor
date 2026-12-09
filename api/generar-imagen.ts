@@ -199,6 +199,7 @@ export default {
         ? peticion.sessionToken
         : randomBytes(24).toString("base64url");
     const claveSesion = `sesion:${sha256(sessionToken).slice(0, 32)}`;
+    const claveIp = claveCliente(request, sal);
     const claveDia = `tienda:${new Date().toISOString().slice(0, 10)}`;
 
     const supabase: SupabaseClient = createClient(supabaseUrl, serviceKey, {
@@ -207,7 +208,7 @@ export default {
 
     const { data: puerta, error: errorPuerta } = await supabase.rpc("ai_quota_gate", {
       p_session_key: claveSesion,
-      p_ip_key: claveCliente(request, sal),
+      p_ip_key: claveIp,
       p_day_key: claveDia,
       p_session_limit: LIMITE_SESION,
       p_ip_limit: LIMITE_CLIENTE,
@@ -236,14 +237,30 @@ export default {
       return error(motivo, mensajes[motivo] ?? mensajes.limite_sesion, 429);
     }
 
-    /** Devuelve el cupo consumido: no se le cobra al cliente lo que no se le dio. */
+    /**
+     * Devuelve el cupo consumido: no se le cobra al cliente lo que no se le dio.
+     *
+     * El de la sesión Y el del cliente. Antes solo se devolvía el de la
+     * sesión, y así es como se agota el día sin haber visto nada: «el dibujo
+     * de Cars» lo bloquea Google, y cada intento bloqueado restaba uno de los
+     * 6 diarios. A Dulce Flor le salió «Has generado bastantes imágenes hoy»
+     * probándolo.
+     *
+     * El de la tienda NO se devuelve, a propósito: es el tope de gasto duro y
+     * cuenta intentos, no imágenes. Así sigue acotando las llamadas al
+     * proveedor del día aunque alguien encadene peticiones que fallan.
+     */
     const devolverCupo = async () => {
-      try {
-        await supabase.rpc("ai_quota_refund", { p_key: claveSesion });
-      } catch {
-        // Si falla, el cliente pierde una generación. Es preferible eso a
-        // dejar la petición colgada por un error de contabilidad.
-      }
+      await Promise.all(
+        [claveSesion, claveIp].map(async (clave) => {
+          try {
+            await supabase.rpc("ai_quota_refund", { p_key: clave });
+          } catch {
+            // Si falla, el cliente pierde una generación. Es preferible eso a
+            // dejar la petición colgada por un error de contabilidad.
+          }
+        })
+      );
     };
 
     const referencias = await cargarReferencias(siteUrl.replace(/\/+$/, ""), opciones.finish);

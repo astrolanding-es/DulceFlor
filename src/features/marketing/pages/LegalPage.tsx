@@ -266,12 +266,14 @@ export default function LegalPage() {
           varían.
         </p>
         <p>
-          Qué se envía a Google: el acabado y los colores que eliges, y el texto
-          corto que escribas describiendo el tema o los motivos. <strong>No se
-          envía tu nombre, ni tu teléfono, ni la dedicatoria de la tarta</strong>:
-          las tartas se generan con una placa en blanco y el texto lo escribimos
-          nosotros después. Por eso te pedimos que en ese campo describas solo la
-          decoración, sin datos personales.
+          Qué se envía a Google: el acabado, los colores, el tamaño y los toppings
+          que eliges, el texto corto que escribas describiendo el tema o los
+          motivos y, <strong>si has pedido dedicatoria, su texto</strong>, para
+          que salga escrita en la idea. <strong>No se envía tu nombre ni tu
+          teléfono.</strong> Si prefieres que la dedicatoria no se envíe, genera
+          la idea antes de marcarla: en la tarta te la escribimos igual. En el
+          campo del tema te pedimos que describas solo la decoración, sin datos
+          personales.
         </p>
         <p>
           La base jurídica es tu propia petición en el marco de la preparación

@@ -56,6 +56,14 @@ interface AiCakePreviewProps {
   discId?: string;
   toppingIds?: string[];
   figurineToppers?: boolean;
+  /** El texto de la dedicatoria, si la ha pedido: sale escrito en la idea. */
+  dedication?: string;
+  /**
+   * Si esta tarta tiene el extra de dedicatoria. La personalizada y la de
+   * fondant no lo tienen (el texto va en la descripción del diseño), y no se
+   * puede mandar a la clienta a buscar una opción que no existe.
+   */
+  dedicationAvailable?: boolean;
   /** Se llama cuando la clienta acepta usar la imagen en su pedido. */
   onAccept: (resultado: AiPreviewAccepted) => void;
 }
@@ -75,6 +83,8 @@ export function AiCakePreview({
   discId,
   toppingIds,
   figurineToppers,
+  dedication,
+  dedicationAvailable,
   onAccept,
 }: AiCakePreviewProps) {
   const [finish, setFinish] = React.useState<CakeFinish>(suggestedFinish ?? "nata");
@@ -99,6 +109,7 @@ export function AiCakePreview({
     discId,
     toppingIds,
     figurineToppers,
+    dedication,
   };
   const sinCupo = remaining !== null && remaining <= 0;
 
@@ -238,9 +249,25 @@ export function AiCakePreview({
           onChange={(e) => setDetail(e.target.value)}
           placeholder="Por ejemplo: flores pequeñas, perlas, un conejito"
         />
+        {/* La dedicatoria NO se escribe aquí: sale del extra, que es lo que se
+            cobra y lo que el obrador lee en el pedido. Si se escribiera en el
+            tema, la imagen enseñaría un texto que el pedido no lleva. */}
         <p className="text-xs text-muted-foreground">
-          No hace falta que escribas la dedicatoria: la tarta llevará una placa en
-          blanco y el texto lo ponemos nosotros a mano, que queda mucho mejor.
+          {dedication ? (
+            <>
+              Tu dedicatoria saldrá escrita en la idea: «{dedication}».
+            </>
+          ) : dedicationAvailable ? (
+            <>
+              ¿Lleva dedicatoria? Márcala arriba, en Extras, y saldrá escrita en la
+              idea.
+            </>
+          ) : (
+            <>
+              Si lleva dedicatoria, cuéntanosla en la descripción del diseño: en la
+              idea no sale escrita.
+            </>
+          )}
         </p>
       </div>
 
@@ -283,9 +310,10 @@ export function AiCakePreview({
             <span className="text-sm leading-snug text-foreground">
               Entiendo que esta imagen la ha generado un ordenador y que{" "}
               <strong>la tarta real no será idéntica</strong>: el tono exacto de los
-              colores, la forma de las flores y los detalles de la decoración
-              dependerán del trabajo a mano y de los ingredientes del día. Sirve como
-              orientación, no como el aspecto final garantizado.
+              colores, la forma de las flores, la letra de la dedicatoria y los
+              detalles de la decoración dependerán del trabajo a mano y de los
+              ingredientes del día. Sirve como orientación, no como el aspecto final
+              garantizado.
             </span>
           </label>
 
