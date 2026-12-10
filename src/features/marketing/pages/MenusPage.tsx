@@ -677,7 +677,7 @@ function IndividualMenu() {
         <SectionHeading
           align="left"
           eyebrow="Un clásico"
-          title="Tarta Tres Leches"
+          title="Tarta Tres Leches en fuente"
           subtitle={tresLeches?.description}
         />
         <PhotoGrid photos={TRES_LECHES_PHOTOS} columns={3} />
@@ -837,7 +837,7 @@ function BusinessMenu() {
         <SectionHeading
           align="left"
           eyebrow="Un clásico"
-          title="Tarta Tres Leches"
+          title="Tarta Tres Leches en fuente"
           subtitle={tresLeches?.description}
         />
         <PhotoGrid photos={TRES_LECHES_PHOTOS} columns={3} />

@@ -175,6 +175,12 @@ describe("precios de catálogo (transcritos de las cartas)", () => {
     expect(getMenuBasePriceCents("pastel-buttercream", "individual", "20-22-3d")).toBe(8200);
   });
 
+  it("pastel buttercream 16–18 personas = 36 / 51 / 66 € de carta (36,99 / 51,99 / 66,99 € con caja)", () => {
+    expect(getMenuBasePriceCents("pastel-buttercream", "individual", "16-18-1d")).toBe(3600);
+    expect(getMenuBasePriceCents("pastel-buttercream", "individual", "16-18-2d")).toBe(5100);
+    expect(getMenuBasePriceCents("pastel-buttercream", "individual", "16-18-3d")).toBe(6600);
+  });
+
   it("cheesecake pistacho particular grande = 43 €, empresa grande = 45 €", () => {
     expect(getMenuBasePriceCents("cheesecake", "individual", "14-16", "pistacho")).toBe(4300);
     expect(getMenuBasePriceCents("cheesecake", "business", "14-16", "pistacho")).toBe(4500);

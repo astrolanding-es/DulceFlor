@@ -121,10 +121,10 @@ Cajas de desayuno y copas personalizadas: **sin precio automático** (`pricingTy
 ## Catálogo y precios (resumen)
 
 - **Pasteles clásicos** (particulares): matriz 4 rangos de personas × 1/2/3 discos, 20–78 €.
-- **Pasteles con buttercream** (particulares): misma matriz, 22–82 €.
+- **Pasteles con buttercream** (particulares): misma matriz, 22–82 €. La fila de 16–18 personas pasa a 36 / 51 / 66 € (1/2/3 discos; 36,99 / 51,99 / 66,99 € con la caja) desde el 10/12/2026.
 - Ambos con 9 sabores de bizcocho y 9 rellenos a elegir (tres de cada van incluidos; el resto llevan suplemento, ver tabla de reglas).
 - **Cheesecakes** (13 sabores): particulares 18–43 € según sabor y tamaño (4-6/10-12/14-16 porciones); empresas 19–45 € (8/10-12/14-16 porciones).
-- **Tres leches**: particulares 19/25/35/59 € (5-6/8-10/12-14/28-30 porciones); empresas 18/26/33 € (8/10-12/14-16).
+- **Tres leches** (se sirve en fuente; el nombre lo dice desde el 10/12/2026): particulares 19/25/35/59 € (5-6/8-10/12-15/28-30 porciones); empresas 18/26/33 € (8/10-12/14-16).
 
 Todos los importes de arriba son los **de carta**; lo que ve el cliente lleva además la caja (+0,99 €), por eso los precios publicados terminan en «,99».
 - **Solo empresas**: pudín casero 33 €, torta de chocolate 39 €, torta helada 38 €.

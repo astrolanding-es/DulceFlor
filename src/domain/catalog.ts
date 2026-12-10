@@ -290,7 +290,8 @@ const CLASSIC_CAKE_PRICES: number[][] = [
 const BUTTERCREAM_CAKE_PRICES: number[][] = [
   [2200, 3200, 4300],
   [3000, 4000, 5300],
-  [3600, 5000, 7200],
+  // 16–18 personas (Dulce Flor, 10/12/2026): con la caja se ven 36,99 / 51,99 / 66,99 €.
+  [3600, 5100, 6600],
   [4100, 6000, 8200],
 ];
 
@@ -707,15 +708,17 @@ export const PRODUCTS: CatalogProduct[] = [
   },
   {
     id: "tres-leches",
-    name: "Tarta Tres Leches",
+    // «En fuente» en el nombre para que nadie la espere de pisos (Dulce Flor, 10/12/2026).
+    name: "Tarta Tres Leches en fuente",
     category: "tres-leches",
-    description: "Un clásico que nunca falla: bizcocho bañado en tres leches.",
+    description: "Un clásico que nunca falla: bizcocho bañado en tres leches y servido en fuente.",
     availableFor: ["individual", "business"],
     sizes: {
       individual: [
         { id: "5-6", label: "5–6 porciones", servings: "5–6 porciones", priceCents: 1900 },
         { id: "8-10", label: "8–10 porciones", servings: "8–10 porciones", priceCents: 2500 },
-        { id: "12-14", label: "12–14 porciones", servings: "12–14 porciones", priceCents: 3500 },
+        // El id se queda en "12-14" para no romper borradores y pedidos guardados.
+        { id: "12-14", label: "12–15 porciones", servings: "12–15 porciones", priceCents: 3500 },
         { id: "28-30", label: "28–30 porciones", servings: "28–30 porciones", priceCents: 5900 },
       ],
       business: [
