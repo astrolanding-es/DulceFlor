@@ -140,6 +140,8 @@ function buildScheduleRows(): Array<{ label: string; text: string }> {
 }
 
 function Footer() {
+  const { pathname } = useLocation();
+
   return (
     <footer id="contacto" className="mt-16 bg-cocoa text-cocoa-foreground">
       <div className="container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -236,10 +238,23 @@ function Footer() {
       </div>
       <div className="border-t border-cocoa-foreground/10 py-4">
         <div className="container flex flex-col items-center gap-2 text-center text-xs text-cocoa-foreground/50 sm:flex-row sm:justify-between sm:text-left">
-          <p>
-            © {new Date().getFullYear()} Dulce Flor Repostería Casera · Hechos con amor
-            para compartir momentos inolvidables
-          </p>
+          <div className="space-y-1">
+            <p>
+              © {new Date().getFullYear()} Dulce Flor Repostería Casera · Hechos con amor
+              para compartir momentos inolvidables
+            </p>
+            {pathname === "/" && (
+              <p className="text-cocoa-foreground/80">
+                Desarrollo web de{" "}
+                <a
+                  href="https://www.astrolanding.es/portfolio/dulce-flor"
+                  className="rounded underline underline-offset-4 hover:text-cocoa-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                >
+                  AstroLanding
+                </a>
+              </p>
+            )}
+          </div>
           <Link
             to="/aviso-legal"
             className="rounded underline-offset-4 hover:text-cocoa-foreground/80 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
