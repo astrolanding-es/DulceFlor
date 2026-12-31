@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import NewYearGreeting from "@/features/admin/components/NewYearGreeting";
 import { useAdminAuth } from "@/features/admin/state/AdminAuthContext";
 import { isKioskLocked } from "@/services/auth";
 import logo from "@/assets/logo-dulce-flor.jpeg";
@@ -109,6 +110,7 @@ export default function AdminLayout() {
       </header>
 
       <main className="container py-6 lg:py-8">
+        {session && <NewYearGreeting username={session.username} />}
         <Outlet />
       </main>
     </div>
